@@ -1,0 +1,395 @@
+/* landing.css - Premium AI SaaS Purple Theme */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --bg-primary: #08080B;
+    --bg-secondary: #111118;
+    --glass-bg: rgba(20, 20, 30, 0.65);
+    --glass-border: rgba(124, 58, 237, 0.2);
+    --purple-primary: #7C3AED;
+    --purple-secondary: #8B5CF6;
+    --accent-glow: #A855F7;
+    --text-main: #FFFFFF;
+    --text-muted: #7B8093;
+    --font-main: 'Inter', sans-serif;
+}
+
+/* Base Overrides for Landing Page Only */
+body.landing-page {
+    background-color: var(--bg-primary) !important;
+    color: var(--text-main) !important;
+    font-family: var(--font-main) !important;
+    overflow-x: hidden;
+}
+
+/* Hide global components on landing page */
+body.landing-page #webgl-canvas, 
+body.landing-page #global-theme-toggle {
+    display: none !important;
+}
+
+/* Backgrounds */
+.aurora-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -2;
+    background: radial-gradient(circle at 20% 40%, rgba(124, 58, 237, 0.15), transparent 50%),
+                radial-gradient(circle at 80% 60%, rgba(168, 85, 247, 0.1), transparent 50%);
+    animation: pulseGradient 15s ease-in-out infinite alternate;
+}
+#aurora-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+}
+
+@keyframes pulseGradient {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(1.1); opacity: 1; }
+}
+
+/* Typography */
+.landing-page h1, .landing-page h2, .landing-page h3, .landing-page h4 {
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+.text-gradient {
+    background: linear-gradient(135deg, #ffffff 0%, var(--text-muted) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.text-purple-gradient {
+    background: linear-gradient(135deg, var(--purple-secondary) 0%, var(--accent-glow) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Navbar */
+.ai-navbar {
+    background: rgba(8, 8, 11, 0.5);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 1rem 0;
+    transition: all 0.3s ease;
+}
+.ai-navbar .navbar-brand {
+    color: var(--text-main);
+    font-weight: 700;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.ai-navbar .nav-link {
+    color: var(--text-muted);
+    font-weight: 500;
+    margin: 0 1rem;
+    position: relative;
+    transition: color 0.3s;
+}
+.ai-navbar .nav-link:hover {
+    color: var(--text-main);
+}
+.ai-navbar .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: var(--purple-primary);
+    transition: width 0.3s ease;
+    box-shadow: 0 0 10px var(--purple-primary);
+}
+.ai-navbar .nav-link:hover::after {
+    width: 100%;
+}
+
+/* Buttons */
+.btn-ai-primary {
+    background: linear-gradient(135deg, var(--purple-primary), var(--accent-glow));
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 0.8rem 2rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
+}
+.btn-ai-primary:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(168, 85, 247, 0.6);
+    color: #fff;
+}
+.btn-ai-secondary {
+    background: var(--glass-bg);
+    color: var(--text-main);
+    border: 1px solid var(--glass-border);
+    border-radius: 50px;
+    padding: 0.8rem 2rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+.btn-ai-secondary:hover {
+    background: rgba(124, 58, 237, 0.1);
+    border-color: var(--purple-secondary);
+    color: var(--text-main);
+    transform: translateY(-2px);
+}
+
+/* Glass Cards */
+.ai-glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 2.5rem;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    position: relative;
+    overflow: hidden;
+}
+.ai-glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+}
+.ai-glass-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--glass-border);
+    box-shadow: 0 20px 40px rgba(124, 58, 237, 0.15);
+}
+
+/* Sections */
+.ai-section {
+    padding: 8rem 0;
+    position: relative;
+    z-index: 2;
+}
+.ai-section-alt {
+    background: linear-gradient(180deg, transparent, rgba(17, 17, 24, 0.8), transparent);
+}
+.section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+.section-header h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+/* Hero Section */
+.ai-hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 100px;
+    position: relative;
+    z-index: 2;
+}
+.ai-hero h1 {
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+}
+.ai-hero p {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    max-width: 90%;
+}
+
+/* Dashboard Mockup */
+.mockup-container {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    perspective: 1000px;
+}
+.mockup-main {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 10, 15, 0.8);
+    border-radius: 16px;
+    border: 1px solid rgba(124, 58, 237, 0.3);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 0 0 40px rgba(124, 58, 237, 0.2);
+    backdrop-filter: blur(20px);
+    transform: rotateY(-15deg) rotateX(5deg);
+    transform-style: preserve-3d;
+    transition: transform 0.1s ease-out;
+}
+.mockup-header {
+    height: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    gap: 8px;
+}
+.mockup-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #333;
+}
+.mockup-dot.red { background: #ff5f56; }
+.mockup-dot.yellow { background: #ffbd2e; }
+.mockup-dot.green { background: #27c93f; }
+.mockup-body {
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+.mockup-widget {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    height: 100px;
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+    position: relative;
+}
+.mockup-widget.large {
+    grid-column: span 2;
+    height: 200px;
+}
+.mockup-float {
+    position: absolute;
+    background: var(--glass-bg);
+    border: 1px solid var(--purple-secondary);
+    border-radius: 16px;
+    padding: 15px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    transform: translateZ(50px);
+    animation: floatAnimation 6s ease-in-out infinite;
+}
+.float-1 { top: -20px; right: -30px; width: 180px; animation-delay: 0s; }
+.float-2 { bottom: 40px; left: -40px; width: 220px; animation-delay: 2s; }
+
+@keyframes floatAnimation {
+    0%, 100% { transform: translateZ(50px) translateY(0px); }
+    50% { transform: translateZ(50px) translateY(-15px); }
+}
+
+/* Feature Icons */
+.feature-icon-wrapper {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(168, 85, 247, 0.05));
+    border: 1px solid var(--glass-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    color: var(--accent-glow);
+    margin-bottom: 1.5rem;
+    transition: all 0.3s;
+}
+.ai-glass-card:hover .feature-icon-wrapper {
+    background: var(--purple-primary);
+    color: #fff;
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* Stats Counter */
+.stat-item h3 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+/* Footer */
+.ai-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    background: rgba(8, 8, 11, 0.8);
+    padding: 4rem 0 2rem;
+    position: relative;
+    z-index: 2;
+}
+
+/* Progress Ring */
+.progress-ring {
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    background: conic-gradient(var(--purple-secondary) 75%, rgba(255,255,255,0.1) 0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.progress-ring::before {
+    content: '';
+    width: 45px; height: 45px;
+    background: #111118;
+    border-radius: 50%;
+}
+
+/* ── STRICT TEXT COLOR OVERRIDES ────────────────────────────── */
+/* Prevents global style.css (light theme) from turning text black on the dark index page */
+
+.landing-page h1 {
+    color: #FFFFFF !important;
+}
+
+.landing-page h2, 
+.landing-page h3 {
+    color: #F8FAFC !important;
+}
+
+.landing-page h4,
+.landing-page h5,
+.landing-page h6,
+.landing-page .ai-glass-card h3, 
+.landing-page .ai-glass-card h4, 
+.landing-page .card-title {
+    color: #FFFFFF !important;
+}
+
+.landing-page p {
+    color: #C7C9D3 !important;
+}
+
+.landing-page .text-secondary {
+    color: #9CA3AF !important;
+}
+
+.landing-page .text-muted {
+    color: #7B8093 !important;
+}
+
+.landing-page .text-purple-highlight {
+    color: #8B5CF6 !important;
+}
+
+/* Ensure buttons always have white text */
+.landing-page .btn, 
+.landing-page .btn-ai-primary, 
+.landing-page .btn-ai-secondary {
+    color: #FFFFFF !important;
+}
+
+/* Ensure links in footer and navbar don't become black */
+.landing-page a.nav-link,
+.landing-page .ai-footer a {
+    color: #C7C9D3 !important;
+}
+.landing-page a.nav-link:hover,
+.landing-page .ai-footer a:hover {
+    color: #FFFFFF !important;
+}
